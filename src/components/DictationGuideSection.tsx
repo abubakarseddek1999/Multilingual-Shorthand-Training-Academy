@@ -16,7 +16,6 @@ export function DictationGuideSection() {
   const { lang } = useLanguage();
   const header = DICTATION_GUIDE_HEADER[lang];
 
-  // Expand tip 1, 6 (checklist), and 7 (6-step routine) by default or allow expanding any/all
   const [openIndices, setOpenIndices] = useState<number[]>([0, 5, 6]);
 
   const toggleIndex = (idx: number) => {
@@ -41,7 +40,7 @@ export function DictationGuideSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1 text-xs font-extrabold text-[#160d54]">
               <Lightbulb className="h-3.5 w-3.5 text-amber-600" />
               <span>{header.eyebrow}</span>
             </div>
@@ -57,7 +56,7 @@ export function DictationGuideSection() {
             <button
               type="button"
               onClick={expandAll}
-              className="rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-50"
+              className="rounded-xl border border-sky-300 bg-white px-3.5 py-2 text-xs font-bold text-[#160d54] transition hover:bg-sky-50"
             >
               {lang === "bn" ? "সবগুলো খুলুন" : "Expand All"}
             </button>
@@ -87,8 +86,8 @@ export function DictationGuideSection() {
                 key={tip.numberEn}
                 className={`rounded-2xl border bg-white transition-all ${
                   isOpen
-                    ? "border-emerald-300 shadow-md shadow-emerald-950/5"
-                    : "border-slate-200 shadow-sm hover:border-emerald-200"
+                    ? "border-sky-400 shadow-md shadow-indigo-950/5"
+                    : "border-slate-200 shadow-sm hover:border-sky-300"
                 }`}
               >
                 <button
@@ -98,7 +97,7 @@ export function DictationGuideSection() {
                   className="flex w-full items-start justify-between gap-4 p-5 text-left"
                 >
                   <div className="flex items-start gap-3.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-800 text-sm font-extrabold text-amber-300 shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0e073a] text-sm font-extrabold text-amber-300 shadow-sm">
                       {num}
                     </span>
                     <div>
@@ -128,9 +127,9 @@ export function DictationGuideSection() {
                     </div>
 
                     {checklist && (
-                      <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                        <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
-                          <ListChecks className="h-4 w-4 text-emerald-700" />
+                      <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/70 p-4">
+                        <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-[#160d54]">
+                          <ListChecks className="h-4 w-4 text-sky-700" />
                           <span>
                             {lang === "bn"
                               ? "অনুশীলন-পরবর্তী ৩টি যাচাই বিষয়"
@@ -141,9 +140,9 @@ export function DictationGuideSection() {
                           {checklist.map((item) => (
                             <li
                               key={item}
-                              className="flex items-start gap-2 text-sm font-semibold text-emerald-950"
+                              className="flex items-start gap-2 text-sm font-semibold text-slate-900"
                             >
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -158,7 +157,7 @@ export function DictationGuideSection() {
                             key={st.step}
                             className="rounded-xl border border-slate-200 bg-slate-50 p-3"
                           >
-                            <div className="text-xs font-extrabold text-emerald-700">
+                            <div className="text-xs font-extrabold text-[#160d54]">
                               {st.step}
                             </div>
                             <p className="mt-0.5 text-xs leading-relaxed font-medium text-slate-700">
@@ -176,16 +175,16 @@ export function DictationGuideSection() {
         </div>
 
         {/* Closing Exam Tip Banner */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 p-6 text-white shadow-lg sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-amber-50 p-6 text-slate-900 shadow-sm sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <Sparkles className="mt-0.5 h-6 w-6 shrink-0 text-amber-300" />
-            <p className="text-sm font-semibold leading-relaxed sm:text-base">
+            <Sparkles className="mt-0.5 h-6 w-6 shrink-0 text-amber-500" />
+            <p className="text-sm font-bold leading-relaxed sm:text-base">
               {header.closingTip}
             </p>
           </div>
           <a
             href="tel:01720489108"
-            className="shrink-0 rounded-xl bg-amber-400 px-5 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300 sm:text-sm"
+            className="shrink-0 rounded-xl bg-blue-800 px-5 py-3 text-xs font-extrabold text-white transition hover:bg-blue-900 sm:text-sm"
           >
             {lang === "bn" ? "কল: 01720-489108" : "Call 01720-489108"}
           </a>

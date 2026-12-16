@@ -62,38 +62,30 @@ export function JobHoldersClient() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Header Banner */}
-      <section className="relative overflow-hidden border-b border-emerald-900/15 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 py-14 text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)",
-            backgroundSize: "26px 26px",
-          }}
-        />
+      {/* Header Banner (White Theme) */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-blue-50/70 to-amber-50/40 py-12 text-slate-900">
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/15 px-3.5 py-1 text-xs font-bold text-amber-300">
-              <Award className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-900">
+              <Award className="h-3.5 w-3.5 text-amber-500" />
               <span>{t.jobHoldersPage.eyebrow}</span>
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               {t.jobHoldersPage.title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-emerald-100/85 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               {t.jobHoldersPage.subtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
-              <Users className="h-5 w-5 text-amber-300" />
+            <div className="flex items-center gap-2.5 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-sm">
+              <Users className="h-5 w-5 text-blue-800" />
               <div>
-                <div className="text-xl font-extrabold text-white">
+                <div className="text-xl font-extrabold text-blue-900">
                   {jobHolders.length}
                 </div>
-                <div className="text-[11px] font-medium text-emerald-100/80">
+                <div className="text-[11px] font-medium text-slate-500">
                   {t.jobHoldersPage.totalCountLabel}
                 </div>
               </div>
@@ -101,9 +93,9 @@ export function JobHoldersClient() {
 
             <Link
               href="/poster"
-              className="inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-300"
+              className="inline-flex items-center gap-2 rounded-2xl bg-blue-800 px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-blue-900"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 text-amber-300" />
               {t.jobHoldersPage.addStudentBtn}
             </Link>
           </div>
@@ -122,7 +114,7 @@ export function JobHoldersClient() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.jobHoldersPage.searchPlaceholder}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-600/15"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/15"
               />
             </div>
 
@@ -133,7 +125,7 @@ export function JobHoldersClient() {
                 value={selectedBatch}
                 onChange={(e) => setSelectedBatch(e.target.value)}
                 aria-label={t.jobHoldersPage.allBatches}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-600 focus:bg-white"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-sky-600 focus:bg-white"
               >
                 <option value="ALL">{t.jobHoldersPage.allBatches}</option>
                 {batches.map((b) => (
@@ -156,7 +148,7 @@ export function JobHoldersClient() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                     active
-                      ? "bg-emerald-700 text-white shadow-sm"
+                      ? "bg-blue-800 text-white shadow-sm"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -177,7 +169,7 @@ export function JobHoldersClient() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800"
+              className="mt-4 rounded-xl bg-[#0e073a] px-4 py-2 text-sm font-bold text-white hover:bg-[#19105c]"
             >
               {t.jobHoldersPage.resetFilters}
             </button>

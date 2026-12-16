@@ -22,6 +22,7 @@ export interface JobHolder {
   instituteOrDept: string;
   shorthandSpeed: string;
   imageUrl: string;
+  posterUrl?: string;
   placedDate: string;
   posterTagline?: string;
 }
@@ -45,7 +46,7 @@ export interface CourseItem {
   feeBn: string;
   highlights: string[];
   highlightsBn: string[];
-  accent: "emerald" | "amber" | "teal" | "indigo";
+  accent: "indigo" | "sky" | "amber" | "emerald";
 }
 
 export interface PosterConfig {
@@ -53,6 +54,7 @@ export interface PosterConfig {
   showCursor: boolean;
   brandTop: string;
   brandBottom: string;
+  useAcademyLogo: boolean;
   congratsText: string;
   subtitle: string;
   bannerLine1: string;

@@ -302,47 +302,63 @@ function drawTopRightBrand(
   brandTop: string,
   brandBottom: string,
   startColor: string,
-  endColor: string
+  endColor: string,
+  academyLogoImg: HTMLImageElement | null,
+  useAcademyLogo: boolean
 ) {
-  const iconX = 724;
-  const iconY = 34;
-  const iconSize = 58;
+  const iconX = 720;
+  const iconY = 30;
+  const iconSize = 64;
 
   ctx.save();
-  ctx.shadowColor = "rgba(0,0,0,0.18)";
+  ctx.shadowColor = "rgba(0,0,0,0.2)";
   ctx.shadowBlur = 12;
   ctx.shadowOffsetY = 4;
   drawRoundedRect(ctx, iconX, iconY, iconSize, iconSize, 14);
-  const grad = ctx.createLinearGradient(
-    iconX,
-    iconY,
-    iconX + iconSize,
-    iconY + iconSize
-  );
-  grad.addColorStop(0, startColor);
-  grad.addColorStop(1, endColor);
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.restore();
+  if (
+    useAcademyLogo &&
+    academyLogoImg &&
+    academyLogoImg.complete &&
+    academyLogoImg.naturalWidth > 0
+  ) {
+    ctx.save();
+    ctx.clip();
+    ctx.drawImage(academyLogoImg, iconX, iconY, iconSize, iconSize);
+    ctx.restore();
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  } else {
+    const grad = ctx.createLinearGradient(
+      iconX,
+      iconY,
+      iconX + iconSize,
+      iconY + iconSize
+    );
+    grad.addColorStop(0, startColor);
+    grad.addColorStop(1, endColor);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
 
-  // Stylized quill / stenography chevron icon inside square
-  ctx.save();
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 4.5;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  ctx.moveTo(iconX + 18, iconY + 42);
-  ctx.lineTo(iconX + 18, iconY + 17);
-  ctx.lineTo(iconX + 35, iconY + 26);
-  ctx.lineTo(iconX + 18, iconY + 35);
-  ctx.stroke();
+    ctx.save();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(iconX + 18, iconY + 44);
+    ctx.lineTo(iconX + 18, iconY + 19);
+    ctx.lineTo(iconX + 36, iconY + 28);
+    ctx.lineTo(iconX + 18, iconY + 37);
+    ctx.stroke();
 
-  ctx.beginPath();
-  ctx.moveTo(iconX + 30, iconY + 14);
-  ctx.lineTo(iconX + 43, iconY + 28);
-  ctx.lineTo(iconX + 29, iconY + 43);
-  ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(iconX + 31, iconY + 16);
+    ctx.lineTo(iconX + 45, iconY + 30);
+    ctx.lineTo(iconX + 30, iconY + 45);
+    ctx.stroke();
+  }
   ctx.restore();
 
   // Two-line Brand Title
@@ -350,10 +366,10 @@ function drawTopRightBrand(
   ctx.fillStyle = "#0f172a";
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.font = "800 26px system-ui, -apple-system, sans-serif";
-  ctx.fillText(brandTop, 796, 33);
-  ctx.font = "700 25px system-ui, -apple-system, sans-serif";
-  ctx.fillText(brandBottom, 796, 62);
+  ctx.font = "800 24px system-ui, -apple-system, sans-serif";
+  ctx.fillText(brandTop, 796, 33, 260);
+  ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+  ctx.fillText(brandBottom, 796, 62, 260);
   ctx.restore();
 }
 
@@ -706,7 +722,8 @@ function drawBatchMedal(
 export function renderPosterToCanvas(
   canvas: HTMLCanvasElement,
   config: PosterConfig,
-  studentImg: HTMLImageElement | null
+  studentImg: HTMLImageElement | null,
+  academyLogoImg: HTMLImageElement | null = null
 ) {
   const SIZE = 1080;
   if (canvas.width !== SIZE || canvas.height !== SIZE) {
@@ -752,10 +769,12 @@ export function renderPosterToCanvas(
   // 5. Top Right Brand Badge
   drawTopRightBrand(
     ctx,
-    config.brandTop || "Shorthand",
-    config.brandBottom || "Academy",
+    config.brandTop || "Multilingual Shorthand",
+    config.brandBottom || "Training Academy",
     palette.brandStart,
-    palette.brandEnd
+    palette.brandEnd,
+    academyLogoImg,
+    config.useAcademyLogo
   );
 
   // 6. Hero CONGRATS Headline + Ribbons + Trophy

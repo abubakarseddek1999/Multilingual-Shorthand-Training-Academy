@@ -8,7 +8,6 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Clock,
-  Feather,
   Gauge,
   Headphones,
   Languages,
@@ -23,30 +22,31 @@ import { useJobHolders } from "@/context/JobHoldersContext";
 import { COURSES } from "@/data/courses";
 import { JobHolderCard } from "@/components/JobHolderCard";
 import { AdmissionPackSection } from "@/components/AdmissionPackSection";
+import { Batch2027Section } from "@/components/Batch2027Section";
 import { DictationGuideSection } from "@/components/DictationGuideSection";
 
 const FEATURE_ICONS = [Languages, Headphones, MonitorCheck, Users];
 
 const ACCENT_CLASSES = {
-  emerald: {
-    badge: "bg-emerald-100 text-emerald-800 border-emerald-200",
-    ring: "hover:border-emerald-300",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+  indigo: {
+    badge: "bg-blue-50 text-blue-900 border-blue-200",
+    ring: "hover:border-blue-400",
+    btn: "bg-blue-800 hover:bg-blue-900 text-white",
+  },
+  sky: {
+    badge: "bg-sky-50 text-sky-900 border-sky-200",
+    ring: "hover:border-sky-400",
+    btn: "bg-sky-700 hover:bg-sky-800 text-white",
   },
   amber: {
-    badge: "bg-amber-100 text-amber-800 border-amber-200",
-    ring: "hover:border-amber-300",
-    btn: "bg-amber-600 hover:bg-amber-700 text-white",
+    badge: "bg-amber-50 text-amber-900 border-amber-200",
+    ring: "hover:border-amber-400",
+    btn: "bg-amber-400 hover:bg-amber-300 text-slate-950",
   },
-  teal: {
-    badge: "bg-teal-100 text-teal-800 border-teal-200",
-    ring: "hover:border-teal-300",
-    btn: "bg-teal-700 hover:bg-teal-800 text-white",
-  },
-  indigo: {
-    badge: "bg-indigo-100 text-indigo-800 border-indigo-200",
-    ring: "hover:border-indigo-300",
-    btn: "bg-indigo-700 hover:bg-indigo-800 text-white",
+  emerald: {
+    badge: "bg-emerald-50 text-emerald-900 border-emerald-200",
+    ring: "hover:border-emerald-400",
+    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
   },
 } as const;
 
@@ -92,90 +92,89 @@ export function HomeClient() {
         : "PSC & High Court: Legal phraseography & live transcript (100 WPM)",
     "120":
       lang === "bn"
-        ? "মাস্টার লেভেল: সংসদীয় ও আন্তর্জাতিক কনফারেন্স রিপোর্টিং (১২০ শব্দ/মিনিট)"
-        : "Master Tier: Parliamentary & executive reporting speed (120 WPM)",
+        ? "মাস্টার লেভেল: সংসদীয় ও জেলা জজ আদালত রিপোর্টিং (১২০ শব্দ/মিনিট)"
+        : "Master Tier: Parliamentary & District Judge Court reporting (120 WPM)",
   };
 
   return (
-    <div className="flex flex-col">
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white">
-        {/* Background pattern */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-emerald-400/20 blur-3xl" />
+    <div className="flex flex-col bg-white text-slate-900">
+      {/* RESPONSIVE BANNER PHOTO (banner.jpg) + WHITE THEME HERO */}
+      <section className="bg-gradient-to-b from-blue-50/60 via-white to-white">
+        {/* Full-Width Responsive Academy Banner Photo */}
+        <div className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 sm:pt-6 lg:px-8">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg sm:rounded-3xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/banner.jpg"
+              alt="Multilingual Shorthand Training Academy — Govt. Reg: No. 3391, R.C No. 401"
+              className="block h-auto w-full object-cover"
+            />
+          </div>
+        </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+        {/* Main White-Theme Hero Grid */}
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-800/40 px-4 py-1.5 text-xs font-bold tracking-wide text-emerald-200 backdrop-blur-sm">
-              <Feather className="h-3.5 w-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wide text-blue-900">
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
               <span>{t.hero.badge}</span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-3xl font-extrabold leading-[1.16] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
               {t.hero.titleStart}{" "}
-              <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300 bg-clip-text text-transparent">
-                {t.hero.titleHighlight}
-              </span>{" "}
+              <span className="text-blue-800">{t.hero.titleHighlight}</span>{" "}
               {t.hero.titleEnd}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-emerald-100/85 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-lg">
               {t.hero.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#courses"
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-300"
+                href="#batch-2027"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-800 px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-blue-900"
               >
                 {t.hero.ctaPrimary}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-amber-300" />
               </a>
 
               <Link
                 href="/job-holders"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:bg-slate-50"
               >
-                <Award className="h-4 w-4 text-amber-300" />
+                <Award className="h-4 w-4 text-amber-500" />
                 {t.hero.ctaSecondary}
               </Link>
 
               <Link
                 href="/poster"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-800/50 px-5 py-3.5 text-sm font-bold text-emerald-100 transition hover:bg-emerald-700/70"
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm font-bold text-amber-900 transition hover:bg-amber-100"
               >
-                <Sparkles className="h-4 w-4 text-amber-300" />
+                <Sparkles className="h-4 w-4 text-amber-600" />
                 {t.hero.ctaPoster}
               </Link>
             </div>
           </div>
 
-          {/* Interactive Hero Lab Preview Card */}
+          {/* Interactive Hero Lab Preview Card (White / Clean Slate) */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70 sm:p-6">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-200 ring-1 ring-emerald-400/30">
-                  <Gauge className="h-3.5 w-3.5 text-amber-300" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900 ring-1 ring-blue-200">
+                  <Gauge className="h-3.5 w-3.5 text-amber-500" />
                   Dictation Speed Lab
                 </span>
-                <span className="text-xs font-semibold text-amber-300">
+                <span className="text-xs font-bold text-amber-600">
                   BN • EN • Multilingual
                 </span>
               </div>
 
               {/* Stylized Shorthand Stroke Illustration */}
-              <div className="mt-4 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-                <div className="flex items-center justify-between text-[11px] font-mono text-emerald-300/80">
+              <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div className="flex items-center justify-between text-[11px] font-mono text-blue-800">
                   <span>PITMAN / BANGLA STROKE PREVIEW</span>
-                  <span>{selectedSpeed} WPM</span>
+                  <span className="font-bold">{selectedSpeed} WPM</span>
                 </div>
                 <svg
                   viewBox="0 0 360 72"
@@ -187,24 +186,24 @@ export function HomeClient() {
                     y1="44"
                     x2="352"
                     y2="44"
-                    stroke="rgba(255,255,255,0.12)"
+                    stroke="rgba(15,23,42,0.12)"
                     strokeDasharray="4 4"
                   />
                   <path
                     d="M18 46 Q 42 18, 66 44 T 114 38 C 134 22, 146 58, 174 34 Q 198 16, 224 44 T 274 30 C 296 18, 314 54, 342 28"
                     fill="none"
-                    stroke="url(#strokeGrad)"
+                    stroke="url(#strokeGradLight)"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                   />
-                  <circle cx="66" cy="24" r="2.5" fill="#fcd34d" />
-                  <circle cx="174" cy="20" r="2.5" fill="#6ee7b7" />
-                  <circle cx="274" cy="18" r="2.5" fill="#fcd34d" />
+                  <circle cx="66" cy="24" r="2.5" fill="#d97706" />
+                  <circle cx="174" cy="20" r="2.5" fill="#1d4ed8" />
+                  <circle cx="274" cy="18" r="2.5" fill="#d97706" />
                   <defs>
-                    <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#34d399" />
-                      <stop offset="50%" stopColor="#fde047" />
-                      <stop offset="100%" stopColor="#6ee7b7" />
+                    <linearGradient id="strokeGradLight" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#1d4ed8" />
+                      <stop offset="50%" stopColor="#d97706" />
+                      <stop offset="100%" stopColor="#0284c7" />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -217,41 +216,41 @@ export function HomeClient() {
                       onClick={() => setSelectedSpeed(wpm)}
                       className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
                         selectedSpeed === wpm
-                          ? "bg-amber-400 text-slate-950"
-                          : "bg-white/10 text-emerald-100 hover:bg-white/20"
+                          ? "bg-blue-800 text-white shadow-sm"
+                          : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
                       }`}
                     >
                       {wpm} WPM
                     </button>
                   ))}
                 </div>
-                <p className="mt-2.5 text-xs text-emerald-100/90">
+                <p className="mt-2.5 text-xs font-medium text-slate-600">
                   {speedPreviewText[selectedSpeed]}
                 </p>
               </div>
 
               {/* Mini Placed Spotlight */}
               {featured[0] && (
-                <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+                <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={featured[0].imageUrl}
                     alt={featured[0].name}
-                    className="h-14 w-14 rounded-xl border-2 border-amber-300/70 object-cover object-top"
+                    className="h-14 w-14 rounded-xl border-2 border-amber-400 object-cover object-top"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-950">
+                      <span className="rounded bg-blue-800 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
                         {featured[0].category}
                       </span>
-                      <span className="text-[11px] font-semibold text-emerald-200">
+                      <span className="text-[11px] font-semibold text-slate-500">
                         Batch {featured[0].batch}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-sm font-bold text-white">
+                    <p className="mt-1 truncate text-sm font-bold text-slate-900">
                       {lang === "bn" ? featured[0].nameBn : featured[0].name}
                     </p>
-                    <p className="truncate text-xs text-emerald-100/80">
+                    <p className="truncate text-xs text-slate-600">
                       {lang === "bn"
                         ? featured[0].organizationBn
                         : featured[0].organization}
@@ -263,8 +262,8 @@ export function HomeClient() {
           </div>
         </div>
 
-        {/* Stats Strip */}
-        <div className="relative border-t border-white/10 bg-black/25">
+        {/* Stats Strip (Clean White / Light Blue) */}
+        <div className="border-t border-slate-200 bg-blue-50/60">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 md:grid-cols-4 lg:px-8">
             {[
               { val: t.hero.stat1Value, label: t.hero.stat1Label },
@@ -273,10 +272,10 @@ export function HomeClient() {
               { val: t.hero.stat4Value, label: t.hero.stat4Label },
             ].map((stat) => (
               <div key={stat.label} className="text-center sm:text-left">
-                <div className="text-2xl font-extrabold text-amber-300 sm:text-3xl">
+                <div className="text-2xl font-extrabold text-blue-900 sm:text-3xl">
                   {stat.val}
                 </div>
-                <div className="mt-0.5 text-xs font-medium text-emerald-100/80 sm:text-sm">
+                <div className="mt-0.5 text-xs font-semibold text-slate-600 sm:text-sm">
                   {stat.label}
                 </div>
               </div>
@@ -285,13 +284,16 @@ export function HomeClient() {
         </div>
       </section>
 
+      {/* JANUARY-JUNE 2027 ONLINE BATCH DETAILS, INSTRUCTOR, CERTIFICATE & PAYMENT */}
+      <Batch2027Section />
+
       {/* ADMISSION RESOURCES PACK ("ভর্তির সঙ্গে যা যা পাচ্ছেন") */}
       <AdmissionPackSection />
 
       {/* FEATURES SECTION */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
             {t.features.eyebrow}
           </p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -306,9 +308,9 @@ export function HomeClient() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-800 ring-1 ring-blue-200">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">
@@ -326,18 +328,16 @@ export function HomeClient() {
       {/* COURSES SECTION */}
       <section id="courses" className="border-y border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
-                {t.coursesSection.eyebrow}
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                {t.coursesSection.title}
-              </h2>
-              <p className="mt-3 text-base text-slate-600">
-                {t.coursesSection.subtitle}
-              </p>
-            </div>
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
+              {t.coursesSection.eyebrow}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {t.coursesSection.title}
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              {t.coursesSection.subtitle}
+            </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -352,13 +352,13 @@ export function HomeClient() {
                   className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:bg-white hover:shadow-lg ${accent.ring}`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${accent.badge}`}
                       >
                         {lang === "bn" ? course.badgeBn : course.badge}
                       </span>
-                      <span className="text-lg font-extrabold text-slate-900">
+                      <span className="text-base font-extrabold text-blue-900 sm:text-lg">
                         {lang === "bn" ? course.feeBn : course.fee}
                       </span>
                     </div>
@@ -376,8 +376,10 @@ export function HomeClient() {
                           {t.coursesSection.durationLabel}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-slate-800">
-                          <Clock className="h-3.5 w-3.5 text-emerald-700" />
-                          {lang === "bn" ? course.durationBn : course.duration}
+                          <Clock className="h-3.5 w-3.5 shrink-0 text-blue-700" />
+                          <span className="truncate">
+                            {lang === "bn" ? course.durationBn : course.duration}
+                          </span>
                         </div>
                       </div>
                       <div>
@@ -385,10 +387,12 @@ export function HomeClient() {
                           {t.coursesSection.speedLabel}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-slate-800">
-                          <Gauge className="h-3.5 w-3.5 text-amber-600" />
-                          {lang === "bn"
-                            ? course.targetSpeedBn
-                            : course.targetSpeed}
+                          <Gauge className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                          <span className="truncate">
+                            {lang === "bn"
+                              ? course.targetSpeedBn
+                              : course.targetSpeed}
+                          </span>
                         </div>
                       </div>
                       <div>
@@ -396,7 +400,7 @@ export function HomeClient() {
                           {t.coursesSection.scheduleLabel}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-slate-800">
-                          <BookOpenCheck className="h-3.5 w-3.5 text-teal-700" />
+                          <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-blue-900" />
                           <span className="truncate">
                             {lang === "bn" ? course.scheduleBn : course.schedule}
                           </span>
@@ -410,7 +414,7 @@ export function HomeClient() {
                           key={pt}
                           className="flex items-start gap-2 text-sm text-slate-700"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -437,7 +441,7 @@ export function HomeClient() {
       {/* SPEED PROGRESSION ROADMAP */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
             {t.roadmap.eyebrow}
           </p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -451,7 +455,7 @@ export function HomeClient() {
               key={item.step}
               className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-sm font-extrabold text-amber-300">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-900 text-sm font-extrabold text-amber-300">
                 {item.step}
               </span>
               <h3 className="mt-4 text-base font-extrabold text-slate-900">
@@ -469,11 +473,11 @@ export function HomeClient() {
       <DictationGuideSection />
 
       {/* FEATURED JOB HOLDERS PREVIEW */}
-      <section className="border-y border-emerald-900/10 bg-gradient-to-b from-emerald-50/70 to-white py-16">
+      <section className="border-b border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
                 {t.featuredHolders.eyebrow}
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -487,16 +491,16 @@ export function HomeClient() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/job-holders"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-800 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-900"
               >
                 {t.featuredHolders.viewAll}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/poster"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 bg-white px-5 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-amber-500" />
                 {t.featuredHolders.makePoster}
               </Link>
             </div>
@@ -510,47 +514,33 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* ADMISSION & CONTACT SECTION */}
+      {/* ADMISSION & CONTACT SECTION (CLEAN WHITE / BLUE ACCENT) */}
       <section id="admission" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-emerald-900/15 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white shadow-xl">
-          <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-12">
+        <div className="overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-amber-50/60 shadow-lg">
+          <div className="grid gap-10 p-6 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/30">
+              <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900 ring-1 ring-blue-200">
                 {t.admission.eyebrow}
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                 {t.admission.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-emerald-100/80 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {t.admission.subtitle}
               </p>
 
               <div className="mt-8 space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                      {t.admission.campusTitle}
-                    </div>
-                    <div className="text-sm text-white/90">
-                      {t.admission.campusAddr}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-800 text-amber-300">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <div className="text-xs font-bold uppercase tracking-wider text-blue-800">
                       {t.admission.phoneTitle}
                     </div>
                     <a
                       href="tel:01720489108"
-                      className="text-base font-extrabold text-amber-300 hover:underline"
+                      className="text-base font-extrabold text-blue-900 hover:underline"
                     >
                       {t.admission.phoneVal}
                     </a>
@@ -558,15 +548,31 @@ export function HomeClient() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-800 text-amber-300">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <div className="text-xs font-bold uppercase tracking-wider text-blue-800">
                       {t.admission.hoursTitle}
                     </div>
-                    <div className="text-sm text-white/90">
-                      {t.admission.hoursVal}
+                    <div className="text-sm text-slate-700">
+                      {lang === "bn"
+                        ? "Zoom লাইভ: সোম, মঙ্গল ও বুধ রাত ৯:১৫ টা"
+                        : "Zoom Live: Mon, Tue & Wed at 9:15 PM"}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-800 text-amber-300">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-blue-800">
+                      {t.admission.campusTitle}
+                    </div>
+                    <div className="text-sm text-slate-700">
+                      {t.admission.campusAddr}
                     </div>
                   </div>
                 </div>
@@ -576,7 +582,7 @@ export function HomeClient() {
             <div className="lg:col-span-6">
               <form
                 onSubmit={handleSubmit}
-                className="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-lg sm:p-8"
+                className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm sm:p-8"
               >
                 <div className="space-y-4">
                   <div>
@@ -593,7 +599,7 @@ export function HomeClient() {
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="e.g. Md. Rakibul Hasan"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15"
                     />
                   </div>
 
@@ -610,8 +616,8 @@ export function HomeClient() {
                       required
                       value={formPhone}
                       onChange={(e) => setFormPhone(e.target.value)}
-                      placeholder="+880 17XX-XXXXXX"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                      placeholder="017XX-XXXXXX"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15"
                     />
                   </div>
 
@@ -626,7 +632,7 @@ export function HomeClient() {
                       id="admission-course"
                       value={formCourse}
                       onChange={(e) => setFormCourse(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15"
                     >
                       {COURSES.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -638,15 +644,15 @@ export function HomeClient() {
 
                   <button
                     type="submit"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-800"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-900"
                   >
                     {t.admission.formSubmit}
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
                   {formSubmitted && (
-                    <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <div className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs font-semibold text-blue-900">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-700" />
                       <span>{t.admission.formSuccess}</span>
                     </div>
                   )}
