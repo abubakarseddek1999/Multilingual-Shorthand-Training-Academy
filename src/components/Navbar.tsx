@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+// add type of imag
+import Image from "next/image";
+
 import {
   Award,
   Feather,
@@ -12,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+// image import
+import logo from "./logo.png"
 
 export function Navbar() {
   const pathname = usePathname();
@@ -38,8 +43,9 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-700 to-teal-900 text-amber-300 shadow-md shadow-emerald-900/20 transition-transform group-hover:scale-105">
-            <Feather className="h-5 w-5" />
+          <div className="flex h-20 w-20 items-center justify-center  overflow-hidden">
+            {/* image add */}
+            <Image src={logo} alt="Logo" width={100} height={100} className="w-full h-full object-cover" />
           </div>
           <div className="leading-tight">
             <div className="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
@@ -60,11 +66,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${active
+                  ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
               >
                 {Icon && <Icon className="h-4 w-4 text-emerald-700" />}
                 {item.label}
@@ -84,11 +89,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-all ${
-                lang === "en"
-                  ? "bg-white text-emerald-800 shadow-sm"
-                  : "text-slate-500 hover:text-slate-800"
-              }`}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-all ${lang === "en"
+                ? "bg-white text-emerald-800 shadow-sm"
+                : "text-slate-500 hover:text-slate-800"
+                }`}
             >
               <Globe className="h-3 w-3" />
               EN
@@ -96,11 +100,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang("bn")}
-              className={`rounded-full px-2.5 py-1 transition-all ${
-                lang === "bn"
-                  ? "bg-white text-emerald-800 shadow-sm"
-                  : "text-slate-500 hover:text-slate-800"
-              }`}
+              className={`rounded-full px-2.5 py-1 transition-all ${lang === "bn"
+                ? "bg-white text-emerald-800 shadow-sm"
+                : "text-slate-500 hover:text-slate-800"
+                }`}
             >
               বাংলা
             </button>
@@ -136,11 +139,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                    active
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "text-slate-700 hover:bg-slate-100"
-                  }`}
+                  className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold ${active
+                    ? "bg-emerald-50 text-emerald-800"
+                    : "text-slate-700 hover:bg-slate-100"
+                    }`}
                 >
                   {Icon && <Icon className="h-4 w-4 text-emerald-700" />}
                   {item.label}
