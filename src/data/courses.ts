@@ -1,0 +1,128 @@
+import { CourseItem } from "@/types/academy";
+
+export const COURSES: CourseItem[] = [
+  {
+    id: "bangla-shorthand",
+    slug: "bangla-shorthand",
+    badge: "Most Popular",
+    badgeBn: "সবচেয়ে জনপ্রিয়",
+    title: "Bangla Shorthand ( সাঁটলিপি )",
+    titleBn: "বাংলা সাঁটলিপি (শর্টহ্যান্ড)",
+    subtitle:
+      "Master Bangla Pitman/Munir shorthand from basic consonant strokes to 80–100 WPM dictation for Secretariat & Ministry exams.",
+    subtitleBn:
+      "মৌলিক ব্যঞ্জনবর্ণের স্ট্রোক থেকে শুরু করে সচিবালয় ও মন্ত্রণালয় পরীক্ষার জন্য ৮০–১০০ WPM ডিকটেশন দক্ষতা অর্জন করুন।",
+    duration: "6 Months",
+    durationBn: "৬ মাস",
+    targetSpeed: "80–100 WPM",
+    targetSpeedBn: "৮০–১০০ শব্দ/মিনিট",
+    schedule: "Morning & Evening Batches",
+    scheduleBn: "সকাল ও বিকাল ব্যাচ",
+    fee: "৳4,500",
+    feeBn: "৪,৫০০ টাকা",
+    highlights: [
+      "Daily live Bangla dictation lab",
+      "Bijoy & Avro transcription speed drills",
+      "Previous 10 years PSC & Ministry question bank",
+    ],
+    highlightsBn: [
+      "প্রতিদিন লাইভ বাংলা ডিকটেশন ল্যাব",
+      "বিজয় ও অভ্র টাইপিং অনুশীলন",
+      "বিগত ১০ বছরের পিএসসি ও মন্ত্রণালয় প্রশ্নব্যাংক",
+    ],
+    accent: "emerald",
+  },
+  {
+    id: "english-shorthand",
+    slug: "english-shorthand",
+    badge: "Pitman System",
+    badgeBn: "পিটম্যান সিস্টেম",
+    title: "English Pitman Shorthand",
+    titleBn: "ইংরেজি পিটম্যান শর্টহ্যান্ড",
+    subtitle:
+      "Complete Pitman New Era & Gregg speed-building program targeting 100–120 WPM for High Court, Embassy & Corporate PA roles.",
+    subtitleBn:
+      "হাইকোর্ট, দূতাবাস ও কর্পোরেট পিএ পদের জন্য ১০০–১২০ WPM লক্ষ্যমাত্রার সম্পূর্ণ পিটম্যান নিউ এরা শর্টহ্যান্ড কোর্স।",
+    duration: "6 Months",
+    durationBn: "৬ মাস",
+    targetSpeed: "100–120 WPM",
+    targetSpeedBn: "১০০–১২০ শব্দ/মিনিট",
+    schedule: "Sat–Wed & Weekend Special",
+    scheduleBn: "শনি–বুধ ও সাপ্তাহিক ব্যাচ",
+    fee: "৳5,000",
+    feeBn: "৫,০০০ টাকা",
+    highlights: [
+      "Phonetic strokes, grammalogues & phraseography",
+      "Audio dictation simulator (60 to 120 WPM)",
+      "Legal & parliamentary vocabulary mastery",
+    ],
+    highlightsBn: [
+      "ধ্বনিভিত্তিক স্ট্রোক, গ্রামালগ ও ফ্রেজোগ্রাফি",
+      "অডিও ডিকটেশন সিমুলেটর (৬০–১২০ WPM)",
+      "আইনি ও সংসদীয় পরিভাষা অনুশীলন",
+    ],
+    accent: "amber",
+  },
+  {
+    id: "govt-stenographer-combo",
+    slug: "govt-stenographer-combo",
+    badge: "Job Track",
+    badgeBn: "চাকরি প্রস্তুতি",
+    title: "Bilingual Stenographer & Steno-Typist",
+    titleBn: "দ্বিভাষিক স্টেনোগ্রাফার ও স্টেনো-টাইপিস্ট",
+    subtitle:
+      "Integrated Bangla + English Shorthand, High-Speed Typing, MS Office & Written Exam prep for Grade 13–14 Govt. recruitment.",
+    subtitleBn:
+      "১৩–১৪তম গ্রেড সরকারি চাকরির জন্য বাংলা ও ইংরেজি সাঁটলিপি, দ্রুত টাইপিং, এমএস অফিস ও লিখিত পরীক্ষার সমন্বিত কোর্স।",
+    duration: "8 Months",
+    durationBn: "৮ মাস",
+    targetSpeed: "80 BN / 100 EN",
+    targetSpeedBn: "৮০ বাংলা / ১০০ ইংরেজি",
+    schedule: "Full-Time Lab Access",
+    scheduleBn: "ফুল-টাইম ল্যাব সুবিধা",
+    fee: "৳7,500",
+    feeBn: "৭,৫০০ টাকা",
+    highlights: [
+      "Weekly mock practical exams under real invigilators",
+      "MS Word, Excel, PowerPoint & official noting",
+      "Viva-voce & dossier verification guidance",
+    ],
+    highlightsBn: [
+      "সাপ্তাহিক বাস্তবসম্মত ব্যবহারিক মক পরীক্ষা",
+      "এমএস ওয়ার্ড, এক্সেল ও দাপ্তরিক নথি প্রণয়ন",
+      "ভাইভা ও ডসিয়ার যাচাই দিকনির্দেশনা",
+    ],
+    accent: "teal",
+  },
+  {
+    id: "arabic-urdu-office-typing",
+    slug: "multilingual-typing-office",
+    badge: "Multilingual",
+    badgeBn: "বহুভাষিক",
+    title: "Multilingual Typing & Digital Transcription",
+    titleBn: "বহুভাষিক টাইপিং ও ডিজিটাল ট্রান্সক্রিপশন",
+    subtitle:
+      "Touch-typing fluency across Bangla, English, and Arabic scripts with audio-to-text transcription for international & legal firms.",
+    subtitleBn:
+      "আন্তর্জাতিক ও আইনি প্রতিষ্ঠানের জন্য বাংলা, ইংরেজি ও আরবি স্ক্রিপ্টে টাচ-টাইপিং এবং অডিও-টু-টেক্সট ট্রান্সক্রিপশন।",
+    duration: "3 Months",
+    durationBn: "৩ মাস",
+    targetSpeed: "45–70 WPM",
+    targetSpeedBn: "৪৫–৭০ শব্দ/মিনিট",
+    schedule: "Flexible Shifts",
+    scheduleBn: "সুবিধাজনক শিফট",
+    fee: "৳3,200",
+    feeBn: "৩,২০০ টাকা",
+    highlights: [
+      "Zero-look touch typing ergonomics",
+      "Unicode + Bijoy layout switching mastery",
+      "Real-time court & meeting transcription projects",
+    ],
+    highlightsBn: [
+      "কীবোর্ড না দেখে টাচ টাইপিং দক্ষতা",
+      "ইউনিকোড ও বিজয় লেআউট সুইচিং",
+      "কোর্ট ও মিটিং ট্রান্সক্রিপশন প্র্যাকটিক্যাল",
+    ],
+    accent: "indigo",
+  },
+];
