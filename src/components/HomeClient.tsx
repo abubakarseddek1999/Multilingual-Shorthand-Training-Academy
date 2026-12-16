@@ -147,13 +147,13 @@ export function HomeClient() {
                 {t.hero.ctaSecondary}
               </Link>
 
-              <Link
+              {/* <Link
                 href="/poster"
                 className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm font-bold text-amber-900 transition hover:bg-amber-100"
               >
                 <Sparkles className="h-4 w-4 text-amber-600" />
                 {t.hero.ctaPoster}
-              </Link>
+              </Link> */}
             </div>
           </div>
 
@@ -214,11 +214,10 @@ export function HomeClient() {
                       key={wpm}
                       type="button"
                       onClick={() => setSelectedSpeed(wpm)}
-                      className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
-                        selectedSpeed === wpm
+                      className={`rounded-lg px-3 py-1 text-xs font-bold transition ${selectedSpeed === wpm
                           ? "bg-blue-800 text-white shadow-sm"
                           : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
-                      }`}
+                        }`}
                     >
                       {wpm} WPM
                     </button>
