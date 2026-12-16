@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   Award,
   Calendar,
@@ -45,6 +46,12 @@ export function Batch2027Section() {
           </div>
 
           <div className="flex w-full flex-wrap items-center gap-3 lg:w-auto">
+            <Link
+              href="/enroll?courseId=online-regular-2027"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-md transition hover:bg-amber-300 sm:flex-initial"
+            >
+              <span>{lang === "bn" ? "অনলাইন ভর্তি ফর্ম" : "Enroll Online"}</span>
+            </Link>
             <a
               href="https://wa.me/8801720489108"
               target="_blank"

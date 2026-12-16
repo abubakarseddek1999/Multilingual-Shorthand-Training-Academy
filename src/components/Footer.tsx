@@ -47,13 +47,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#batch-2027" className="transition hover:text-blue-700">
-                  {lang === "bn" ? "জানুয়ারি–জুন/২০২৭ ব্যাচ" : "Jan–Jun 2027 Batch"}
+                <Link href="/enroll" className="transition hover:text-blue-700">
+                  {lang === "bn" ? "কোর্সে ভর্তি ও পেমেন্ট" : "Course Enrollment"}
                 </Link>
               </li>
               <li>
-                <Link href="/#dictation-guide" className="transition hover:text-blue-700">
-                  {t.nav.guide}
+                <Link href="/student" className="transition hover:text-blue-700">
+                  {lang === "bn" ? "শিক্ষার্থী পোর্টাল (ক্লাস ও শিট)" : "Student Portal"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="transition hover:text-blue-700">
+                  {lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
                 </Link>
               </li>
               <li>

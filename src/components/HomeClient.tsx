@@ -62,13 +62,6 @@ export function HomeClient() {
 
   const featured = jobHolders.slice(0, 3);
 
-  const handleApplyCourse = (courseId: string) => {
-    setFormCourse(courseId);
-    setFormSubmitted(false);
-    const el = document.getElementById("admission");
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formName.trim() || !formPhone.trim()) return;
@@ -131,13 +124,22 @@ export function HomeClient() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#batch-2027"
+              <Link
+                href="/enroll"
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-800 px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-blue-900"
               >
-                {t.hero.ctaPrimary}
+                {lang === "bn" ? "কোর্সে ভর্তি ও পেমেন্ট" : "Enroll in Course"}
                 <ArrowRight className="h-4 w-4 text-amber-300" />
-              </a>
+              </Link>
+
+              <Link
+                href="/student"
+                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-3.5 text-sm font-bold text-blue-900 shadow-sm transition hover:bg-blue-100"
+              >
+                {lang === "bn"
+                  ? "শিক্ষার্থী লগইন (ক্লাস ও শিট)"
+                  : "Student Login (Classes & PDFs)"}
+              </Link>
 
               <Link
                 href="/job-holders"
@@ -146,14 +148,6 @@ export function HomeClient() {
                 <Award className="h-4 w-4 text-amber-500" />
                 {t.hero.ctaSecondary}
               </Link>
-
-              {/* <Link
-                href="/poster"
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm font-bold text-amber-900 transition hover:bg-amber-100"
-              >
-                <Sparkles className="h-4 w-4 text-amber-600" />
-                {t.hero.ctaPoster}
-              </Link> */}
             </div>
           </div>
 
@@ -421,14 +415,13 @@ export function HomeClient() {
                   </div>
 
                   <div className="mt-6 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => handleApplyCourse(course.id)}
+                    <Link
+                      href={`/enroll?courseId=${encodeURIComponent(course.id)}`}
                       className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition ${accent.btn}`}
                     >
                       {t.coursesSection.enrollAction}
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               );

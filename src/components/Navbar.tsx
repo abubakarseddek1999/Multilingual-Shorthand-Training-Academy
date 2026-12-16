@@ -6,10 +6,13 @@ import { usePathname } from "next/navigation";
 import {
   Award,
   Globe,
+  GraduationCap,
   Lock,
   Menu,
   PhoneCall,
+  ShieldCheck,
   Sparkles,
+  UserPlus,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -23,17 +26,29 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", label: t.nav.home },
-    { href: "/#batch-2027", label: lang === "bn" ? "২০২৭ ব্যাচ" : "Batch 2027" },
-    { href: "/#courses", label: t.nav.courses },
-    { href: "/#dictation-guide", label: t.nav.guide },
+    {
+      href: "/enroll",
+      label: lang === "bn" ? "কোর্সে ভর্তি" : "Enroll",
+      icon: UserPlus,
+    },
+    {
+      href: "/student",
+      label: lang === "bn" ? "ক্লাস ও শিট" : "Student Portal",
+      icon: GraduationCap,
+    },
     { href: "/job-holders", label: t.nav.jobHolders, icon: Award },
+    {
+      href: "/admin",
+      label: lang === "bn" ? "অ্যাডমিন" : "Admin",
+      icon: isAdmin ? ShieldCheck : Lock,
+    },
     {
       href: "/poster",
       label: isAdmin
         ? t.nav.posterStudio
         : lang === "bn"
-        ? "অ্যাডমিন পোস্টার"
-        : "Admin Poster",
+        ? "পোস্টার"
+        : "Poster",
       icon: isAdmin ? Sparkles : Lock,
     },
   ];

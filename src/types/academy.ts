@@ -76,3 +76,55 @@ export interface PosterConfig {
   category: JobCategory;
   shorthandSpeed: string;
 }
+
+export type EnrollmentStatus = "pending" | "approved" | "rejected";
+
+export type PaymentMethod = "bKash" | "Nagad" | "Direct";
+
+export interface StudentEnrollment {
+  id: string;
+  fullName: string;
+  mobile: string; // normalized digits e.g. 01720489108
+  facebookName: string;
+  district: string;
+  courseId: string;
+  courseTitle: string;
+  paymentMethod: PaymentMethod;
+  senderNumber: string;
+  transactionId: string;
+  status: EnrollmentStatus;
+  password?: string; // set by student on first login after approval
+  createdAt: string;
+  approvedAt?: string;
+}
+
+export type ClassStatus = "Upcoming" | "Live" | "Recorded";
+
+export interface CourseClassItem {
+  id: string;
+  title: string;
+  batch: string;
+  topic: string;
+  schedule: string;
+  zoomLink: string;
+  recordedLink: string;
+  status: ClassStatus;
+  createdAt: string;
+}
+
+export type SheetCategory =
+  | "Dictation Sheet"
+  | "PDF Book"
+  | "Brief Sheet"
+  | "Study Material";
+
+export interface CourseSheetItem {
+  id: string;
+  title: string;
+  category: SheetCategory;
+  level: string;
+  description: string;
+  pdfUrl: string;
+  fileName?: string;
+  createdAt: string;
+}
