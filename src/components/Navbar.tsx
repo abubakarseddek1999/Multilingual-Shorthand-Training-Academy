@@ -6,16 +6,19 @@ import { usePathname } from "next/navigation";
 import {
   Award,
   Globe,
+  Lock,
   Menu,
   PhoneCall,
   Sparkles,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAdminAuth } from "@/context/AdminAuthContext";
 
 export function Navbar() {
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
+  const { isAdmin } = useAdminAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -24,7 +27,15 @@ export function Navbar() {
     { href: "/#courses", label: t.nav.courses },
     { href: "/#dictation-guide", label: t.nav.guide },
     { href: "/job-holders", label: t.nav.jobHolders, icon: Award },
-    { href: "/poster", label: t.nav.posterStudio, icon: Sparkles },
+    {
+      href: "/poster",
+      label: isAdmin
+        ? t.nav.posterStudio
+        : lang === "bn"
+        ? "অ্যাডমিন পোস্টার"
+        : "Admin Poster",
+      icon: isAdmin ? Sparkles : Lock,
+    },
   ];
 
   const isActive = (href: string) => {

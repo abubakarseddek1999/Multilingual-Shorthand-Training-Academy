@@ -2,12 +2,15 @@
 
 import React from "react";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AdminAuthProvider } from "@/context/AdminAuthContext";
 import { JobHoldersProvider } from "@/context/JobHoldersContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <LanguageProvider>
-      <JobHoldersProvider>{children}</JobHoldersProvider>
+      <AdminAuthProvider>
+        <JobHoldersProvider>{children}</JobHoldersProvider>
+      </AdminAuthProvider>
     </LanguageProvider>
   );
 }

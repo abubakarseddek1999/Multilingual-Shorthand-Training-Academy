@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Award, Filter, Plus, Search, Sparkles, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAdminAuth } from "@/context/AdminAuthContext";
 import { useJobHolders } from "@/context/JobHoldersContext";
 import { JobCategory } from "@/types/academy";
 import { JobHolderCard } from "@/components/JobHolderCard";
@@ -18,8 +19,9 @@ const CATEGORIES: Array<"ALL" | JobCategory> = [
 ];
 
 export function JobHoldersClient() {
-  const { t } = useLanguage();
-  const { jobHolders, removeJobHolder, isCustomHolder } = useJobHolders();
+  const { lang, t } = useLanguage();
+  const { isAdmin } = useAdminAuth();
+  const { jobHolders, deleteJobHolder } = useJobHolders();
 
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"ALL" | JobCategory>(
@@ -96,7 +98,11 @@ export function JobHoldersClient() {
               className="inline-flex items-center gap-2 rounded-2xl bg-blue-800 px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-blue-900"
             >
               <Plus className="h-4 w-4 text-amber-300" />
-              {t.jobHoldersPage.addStudentBtn}
+              {isAdmin
+                ? t.jobHoldersPage.addStudentBtn
+                : lang === "bn"
+                ? "অ্যাডমিন লগইন (পোস্টার ও এডিট)"
+                : "Admin Login (Poster Studio)"}
             </Link>
           </div>
         </div>
@@ -180,8 +186,7 @@ export function JobHoldersClient() {
               <JobHolderCard
                 key={holder.id}
                 holder={holder}
-                showRemove={isCustomHolder(holder.id)}
-                onRemove={removeJobHolder}
+                onRemove={isAdmin ? deleteJobHolder : undefined}
               />
             ))}
           </div>

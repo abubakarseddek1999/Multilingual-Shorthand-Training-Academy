@@ -7,6 +7,7 @@ import {
   Briefcase,
   Building2,
   Download,
+  Edit3,
   Eye,
   Gauge,
   MapPin,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import { JobHolder } from "@/types/academy";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAdminAuth } from "@/context/AdminAuthContext";
 
 const CATEGORY_STYLES: Record<JobHolder["category"], string> = {
   "GOVT JOB": "bg-sky-100 text-sky-900 border-sky-200",
@@ -28,15 +30,11 @@ const CATEGORY_STYLES: Record<JobHolder["category"], string> = {
 interface JobHolderCardProps {
   holder: JobHolder;
   onRemove?: (id: string) => void;
-  showRemove?: boolean;
 }
 
-export function JobHolderCard({
-  holder,
-  onRemove,
-  showRemove = false,
-}: JobHolderCardProps) {
+export function JobHolderCard({ holder, onRemove }: JobHolderCardProps) {
   const { lang, t } = useLanguage();
+  const { isAdmin } = useAdminAuth();
   const [posterModalOpen, setPosterModalOpen] = useState(false);
 
   const name = lang === "bn" ? holder.nameBn : holder.name;
@@ -59,7 +57,7 @@ export function JobHolderCard({
 
   return (
     <>
-      <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl hover:shadow-indigo-950/10">
+      <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-950/10">
         {/* Top Royal Blue-Sky ribbon + batch medal */}
         <div className="relative h-28 bg-gradient-to-br from-blue-900 via-blue-800 to-sky-700 px-5 pt-4">
           <div
@@ -80,16 +78,16 @@ export function JobHolderCard({
             </span>
 
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold text-[#0e073a] shadow">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold text-slate-950 shadow">
                 <Award className="h-3 w-3" />
                 {t.jobHoldersPage.batchPrefix} {holder.batch}
               </span>
-              {showRemove && onRemove && (
+              {isAdmin && onRemove && (
                 <button
                   type="button"
                   onClick={() => onRemove(holder.id)}
-                  title="Remove custom student"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-rose-600"
+                  title={lang === "bn" ? "ডিলিট করুন" : "Delete student"}
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-white shadow transition hover:bg-rose-700"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -115,14 +113,14 @@ export function JobHolderCard({
           <h3 className="text-lg font-extrabold tracking-tight text-slate-900">
             {name}
           </h3>
-          <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-sky-700">
+          <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-blue-700">
             <Briefcase className="h-3.5 w-3.5 shrink-0" />
             <span>{designation}</span>
           </p>
 
           <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3 text-left text-xs text-slate-600 ring-1 ring-slate-200/70">
             <div className="flex items-start gap-2">
-              <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e073a]" />
+              <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-900" />
               <span className="font-semibold text-slate-800">{organization}</span>
             </div>
             <div className="flex items-center gap-2">
@@ -140,14 +138,14 @@ export function JobHolderCard({
             </div>
           </div>
 
-          {/* Stored Poster Banner Preview (when generated & stored via Poster Studio) */}
+          {/* Stored Poster Banner Preview (visible to everyone!) */}
           {holder.posterUrl && (
-            <div className="mt-3 overflow-hidden rounded-xl border border-sky-200 bg-sky-50/60 p-2 text-left">
+            <div className="mt-3 overflow-hidden rounded-xl border border-blue-200 bg-blue-50/60 p-2 text-left">
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setPosterModalOpen(true)}
-                  className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-sky-300"
+                  className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-blue-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -157,14 +155,16 @@ export function JobHolderCard({
                   />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-extrabold text-[#0e073a]">
-                    {lang === "bn" ? "সংরক্ষিত পোস্টার ব্যানার" : "Saved Poster Banner"}
+                  <div className="text-[11px] font-extrabold text-blue-900">
+                    {lang === "bn"
+                      ? "সংরক্ষিত পোস্টার ব্যানার"
+                      : "Saved Poster Banner"}
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() => setPosterModalOpen(true)}
-                      className="inline-flex items-center gap-1 rounded bg-[#0e073a] px-2 py-0.5 text-[10px] font-bold text-white hover:bg-[#1a1163]"
+                      className="inline-flex items-center gap-1 rounded bg-blue-800 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-blue-900"
                     >
                       <Eye className="h-3 w-3" />
                       {lang === "bn" ? "দেখুন" : "View"}
@@ -172,7 +172,7 @@ export function JobHolderCard({
                     <button
                       type="button"
                       onClick={downloadStoredPoster}
-                      className="inline-flex items-center gap-1 rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-[#0e073a] hover:bg-amber-300"
+                      className="inline-flex items-center gap-1 rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950 hover:bg-amber-300"
                     >
                       <Download className="h-3 w-3" />
                       {lang === "bn" ? "ডাউনলোড" : "Download"}
@@ -187,13 +187,20 @@ export function JobHolderCard({
             <span className="text-[11px] font-medium text-slate-400">
               {holder.placedDate}
             </span>
-            <Link
-              href={`/poster?studentId=${encodeURIComponent(holder.id)}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0e073a] transition hover:bg-[#0e073a] hover:text-amber-300"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              {t.jobHoldersPage.makePosterBtn}
-            </Link>
+            {isAdmin ? (
+              <Link
+                href={`/poster?studentId=${encodeURIComponent(holder.id)}`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-900 transition hover:bg-blue-800 hover:text-white"
+              >
+                <Edit3 className="h-3.5 w-3.5" />
+                {lang === "bn" ? "আপডেট / পোস্টার" : "Edit / Poster"}
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700">
+                <Sparkles className="h-3 w-3 text-amber-500" />
+                {lang === "bn" ? "সফল শিক্ষার্থী" : "Verified Achiever"}
+              </span>
+            )}
           </div>
         </div>
       </article>
@@ -205,17 +212,17 @@ export function JobHolderCard({
           onClick={() => setPosterModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-lg rounded-2xl border border-sky-400/30 bg-[#0e073a] p-4 text-white shadow-2xl"
+            className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <div className="text-sm font-extrabold text-amber-300">
+              <div className="text-sm font-extrabold text-blue-900">
                 {name} — {organization}
               </div>
               <button
                 type="button"
                 onClick={() => setPosterModalOpen(false)}
-                className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+                className="rounded-lg bg-slate-100 p-1.5 text-slate-700 hover:bg-slate-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -224,15 +231,15 @@ export function JobHolderCard({
             <img
               src={holder.posterUrl}
               alt={`${name} Poster`}
-              className="w-full rounded-xl border border-white/15"
+              className="w-full rounded-xl border border-slate-200"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={downloadStoredPoster}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-[#0e073a] hover:bg-amber-300"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-800 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-900"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-4 w-4 text-amber-300" />
                 {lang === "bn" ? "পোস্টার ডাউনলোড" : "Download Poster"}
               </button>
             </div>

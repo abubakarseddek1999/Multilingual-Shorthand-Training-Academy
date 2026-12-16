@@ -4,9 +4,9 @@ import React, { createContext, useContext, useMemo, useSyncExternalStore } from 
 import { JobHolder } from "@/types/academy";
 import { INITIAL_JOB_HOLDERS } from "@/data/jobHolders";
 
-const STORAGE_KEY = "msta-custom-job-holders-v1";
-const STORAGE_EVENT = "msta-custom-job-holders-change";
-const EMPTY_STRING = "[]";
+const STORAGE_KEY = "msta-job-holders-v2";
+const STORAGE_EVENT = "msta-job-holders-v2-change";
+const INITIAL_SERIALIZED = JSON.stringify(INITIAL_JOB_HOLDERS);
 
 function subscribeHolders(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -19,21 +19,22 @@ function subscribeHolders(callback: () => void) {
 
 function getHoldersRawSnapshot(): string {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? EMPTY_STRING;
+    return window.localStorage.getItem(STORAGE_KEY) ?? INITIAL_SERIALIZED;
   } catch {
-    return EMPTY_STRING;
+    return INITIAL_SERIALIZED;
   }
 }
 
 function getHoldersServerSnapshot(): string {
-  return EMPTY_STRING;
+  return INITIAL_SERIALIZED;
 }
 
 interface JobHoldersContextValue {
   jobHolders: JobHolder[];
   addJobHolder: (holder: Omit<JobHolder, "id">) => JobHolder;
-  removeJobHolder: (id: string) => void;
-  isCustomHolder: (id: string) => boolean;
+  updateJobHolder: (id: string, updates: Partial<Omit<JobHolder, "id">>) => void;
+  deleteJobHolder: (id: string) => void;
+  resetJobHolders: () => void;
 }
 
 const JobHoldersContext = createContext<JobHoldersContextValue | null>(null);
@@ -43,20 +44,20 @@ export function JobHoldersProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const rawCustom = useSyncExternalStore(
+  const rawHolders = useSyncExternalStore(
     subscribeHolders,
     getHoldersRawSnapshot,
     getHoldersServerSnapshot
   );
 
-  const customHolders = useMemo<JobHolder[]>(() => {
+  const jobHolders = useMemo<JobHolder[]>(() => {
     try {
-      const parsed = JSON.parse(rawCustom);
-      return Array.isArray(parsed) ? parsed : [];
+      const parsed = JSON.parse(rawHolders);
+      return Array.isArray(parsed) ? parsed : INITIAL_JOB_HOLDERS;
     } catch {
-      return [];
+      return INITIAL_JOB_HOLDERS;
     }
-  }, [rawCustom]);
+  }, [rawHolders]);
 
   const persist = (next: JobHolder[]) => {
     if (typeof window === "undefined") return;
@@ -71,25 +72,39 @@ export function JobHoldersProvider({
   const addJobHolder = (holder: Omit<JobHolder, "id">): JobHolder => {
     const created: JobHolder = {
       ...holder,
-      id: `custom-${Date.now()}`,
+      id: `jh-${Date.now()}`,
     };
-    persist([created, ...customHolders]);
+    persist([created, ...jobHolders]);
     return created;
   };
 
-  const removeJobHolder = (id: string) => {
-    persist(customHolders.filter((item) => item.id !== id));
+  const updateJobHolder = (
+    id: string,
+    updates: Partial<Omit<JobHolder, "id">>
+  ) => {
+    persist(
+      jobHolders.map((item) =>
+        item.id === id ? { ...item, ...updates } : item
+      )
+    );
   };
 
-  const isCustomHolder = (id: string) => id.startsWith("custom-");
+  const deleteJobHolder = (id: string) => {
+    persist(jobHolders.filter((item) => item.id !== id));
+  };
+
+  const resetJobHolders = () => {
+    persist(INITIAL_JOB_HOLDERS);
+  };
 
   return (
     <JobHoldersContext.Provider
       value={{
-        jobHolders: [...customHolders, ...INITIAL_JOB_HOLDERS],
+        jobHolders,
         addJobHolder,
-        removeJobHolder,
-        isCustomHolder,
+        updateJobHolder,
+        deleteJobHolder,
+        resetJobHolders,
       }}
     >
       {children}
