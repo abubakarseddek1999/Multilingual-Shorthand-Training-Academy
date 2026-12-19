@@ -6,6 +6,7 @@ import { TRANSLATIONS } from "@/data/translations";
 
 const LANG_KEY = "msta-lang";
 const LANG_EVENT = "msta-lang-change";
+let memoryLang: Language | null = null;
 
 function subscribeLang(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -17,8 +18,13 @@ function subscribeLang(callback: () => void) {
 }
 
 function getLangSnapshot(): Language {
-  const saved = window.localStorage.getItem(LANG_KEY);
-  return saved === "en" ? "en" : "bn";
+  try {
+    const saved = window.localStorage.getItem(LANG_KEY);
+    if (saved === "en" || saved === "bn") return saved;
+  } catch {
+    // Fallback to in-memory preference when localStorage is blocked.
+  }
+  return memoryLang ?? "bn";
 }
 
 function getLangServerSnapshot(): Language {
@@ -42,8 +48,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 
   const setLang = (next: Language) => {
+    memoryLang = next;
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(LANG_KEY, next);
+    try {
+      window.localStorage.setItem(LANG_KEY, next);
+    } catch {
+      // Ignore restricted storage errors.
+    }
     window.dispatchEvent(new Event(LANG_EVENT));
   };
 

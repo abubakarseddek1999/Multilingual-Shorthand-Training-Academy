@@ -24,6 +24,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { useAcademyData } from "@/context/AcademyDataContext";
 import { AdminLoginCard } from "@/components/AdminLoginCard";
+import { COURSES } from "@/data/courses";
 import {
   ClassStatus,
   CourseClassItem,
@@ -76,12 +77,15 @@ function AdminDashboardInner() {
 
   // Class form state
   const [editingClassId, setEditingClassId] = useState<string | null>(null);
+  const [clsCourseId, setClsCourseId] = useState<string>(COURSES[0]?.id ?? "");
   const [clsTitle, setClsTitle] = useState("");
   const [clsBatch, setClsBatch] = useState("জানুয়ারি–জুন / ২০২৭");
   const [clsTopic, setClsTopic] = useState("");
   const [clsSchedule, setClsSchedule] = useState("রাত ৯:১৫ টা (Zoom)");
   const [clsZoom, setClsZoom] = useState("");
   const [clsRecorded, setClsRecorded] = useState("");
+  const [clsThumbnail, setClsThumbnail] = useState("");
+  const [clsThumbNotice, setClsThumbNotice] = useState<string | null>(null);
   const [clsStatus, setClsStatus] = useState<ClassStatus>("Live");
 
   // Sheet form state
@@ -116,22 +120,60 @@ function AdminDashboardInner() {
 
   const resetClassForm = () => {
     setEditingClassId(null);
+    setClsCourseId(COURSES[0]?.id ?? "");
     setClsTitle("");
     setClsBatch("জানুয়ারি–জুন / ২০২৭");
     setClsTopic("");
     setClsSchedule("রাত ৯:১৫ টা (Zoom)");
     setClsZoom("");
     setClsRecorded("");
+    setClsThumbnail("");
+    setClsThumbNotice(null);
     setClsStatus("Live");
+  };
+
+  const handleClassThumbUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setClsThumbNotice(
+        lang === "bn"
+          ? "শুধুমাত্র ইমেজ ফাইল (JPG/PNG/WebP) আপলোড করুন।"
+          : "Please upload an image file (JPG/PNG/WebP)."
+      );
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setClsThumbNotice(
+        lang === "bn"
+          ? "ছবিটি ১ MB-এর বেশি; ছোট ছবি ব্যবহার করুন অথবা ইমেজ লিংক পেস্ট করুন।"
+          : "Image exceeds 1 MB; please use a smaller image or paste an image URL."
+      );
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setClsThumbnail(reader.result);
+        setClsThumbNotice(
+          lang === "bn"
+            ? `থাম্বনেইল যুক্ত হয়েছে: ${file.name}`
+            : `Thumbnail attached: ${file.name}`
+        );
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveClass = (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
+      courseId: clsCourseId || undefined,
       title: clsTitle.trim(),
       batch: clsBatch.trim() || "জানুয়ারি–জুন / ২০২৭",
       topic: clsTopic.trim(),
       schedule: clsSchedule.trim(),
+      thumbnailUrl: clsThumbnail.trim() || undefined,
       zoomLink: clsZoom.trim(),
       recordedLink: clsRecorded.trim(),
       status: clsStatus,
@@ -146,10 +188,13 @@ function AdminDashboardInner() {
 
   const loadClassForEdit = (item: CourseClassItem) => {
     setEditingClassId(item.id);
+    setClsCourseId(item.courseId ?? "");
     setClsTitle(item.title);
     setClsBatch(item.batch);
     setClsTopic(item.topic);
     setClsSchedule(item.schedule);
+    setClsThumbnail(item.thumbnailUrl ?? "");
+    setClsThumbNotice(null);
     setClsZoom(item.zoomLink);
     setClsRecorded(item.recordedLink);
     setClsStatus(item.status);
@@ -428,6 +473,42 @@ function AdminDashboardInner() {
                     </div>
                   </div>
 
+                  {/* Per-Student Course Progress Bar */}
+                  {(() => {
+                    const validIds = new Set(classes.map((c) => c.id));
+                    const completedCount = (item.completedClassIds ?? []).filter(
+                      (id) => validIds.has(id)
+                    ).length;
+                    const percent =
+                      classes.length > 0
+                        ? Math.round((completedCount / classes.length) * 100)
+                        : 0;
+                    return (
+                      <div className="mt-3 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-bold text-slate-700">
+                            {lang === "bn" ? "কোর্স অগ্রগতি" : "Course Progress"}
+                          </span>
+                          <span className="font-extrabold text-emerald-700">
+                            {completedCount} / {classes.length} ({percent}%)
+                          </span>
+                        </div>
+                        <div
+                          className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                          role="progressbar"
+                          aria-valuenow={percent}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                        >
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-blue-700 to-emerald-500 transition-all duration-300"
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })()}
+
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     {item.status !== "approved" && (
                       <button
@@ -507,6 +588,26 @@ function AdminDashboardInner() {
                     Cancel Edit
                   </button>
                 )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-600">
+                  {lang === "bn" ? "কোর্স নির্বাচন করুন" : "Course"}
+                </label>
+                <select
+                  value={clsCourseId}
+                  onChange={(e) => setClsCourseId(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-700"
+                >
+                  <option value="">
+                    {lang === "bn" ? "সকল কোর্স / সাধারণ" : "All Courses / General"}
+                  </option>
+                  {COURSES.map((course) => (
+                    <option key={course.id} value={course.id}>
+                      {lang === "bn" ? course.badgeBn : course.badge}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
@@ -594,16 +695,67 @@ function AdminDashboardInner() {
               <div>
                 <label className="block text-xs font-bold text-slate-600">
                   {lang === "bn"
-                    ? "রেকর্ডেড ভিডিও লিংক (Facebook/YouTube/Drive)"
-                    : "Recorded Video Link"}
+                    ? "ক্লাস ভিডিও / ফেসবুক পোস্ট লিংক *"
+                    : "Class Video / Facebook Post Link"}
                 </label>
                 <input
                   type="url"
                   value={clsRecorded}
                   onChange={(e) => setClsRecorded(e.target.value)}
-                  placeholder="https://..."
+                  placeholder="https://iframe.mediadelivery.net/play/... বা YouTube / Drive / Facebook"
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-700"
                 />
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {lang === "bn"
+                    ? "Bunny Stream, YouTube, Google Drive, Vimeo বা MP4 লিংক দিলে ওয়েবসাইটের ভেতরেই প্লে হবে; ফেসবুক লিংক দিলে 'Watch on Facebook' বাটন দেখাবে।"
+                    : "Bunny Stream, YouTube, Drive, Vimeo, or MP4 links play inside the site; Facebook links show a 'Watch on Facebook' button."}
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-600">
+                  {lang === "bn"
+                    ? "ক্লাস কার্ড থাম্বনেইল (ছবির লিংক বা আপলোড)"
+                    : "Class Card Thumbnail (Image URL or Upload)"}
+                </label>
+                <input
+                  type="text"
+                  value={clsThumbnail}
+                  onChange={(e) => setClsThumbnail(e.target.value)}
+                  placeholder="/banner.jpg অথবা https://..."
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-700"
+                />
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-900 hover:bg-blue-100">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>
+                      {lang === "bn" ? "থাম্বনেইল আপলোড (<1MB)" : "Upload Thumbnail (<1MB)"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={handleClassThumbUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {clsThumbnail && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClsThumbnail("");
+                        setClsThumbNotice(null);
+                      }}
+                      className="text-xs font-bold text-rose-600 hover:underline"
+                    >
+                      {lang === "bn" ? "বাদ দিন" : "Clear"}
+                    </button>
+                  )}
+                </div>
+                {clsThumbNotice && (
+                  <p className="mt-1 text-xs font-semibold text-blue-800">
+                    {clsThumbNotice}
+                  </p>
+                )}
               </div>
 
               <button
@@ -627,18 +779,45 @@ function AdminDashboardInner() {
                   key={cls.id}
                   className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-900">
-                        {cls.batch} • {cls.status}
-                      </span>
-                      <h3 className="mt-2 text-base font-extrabold text-slate-900">
-                        {cls.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600">{cls.topic}</p>
-                      <p className="mt-1 text-xs font-semibold text-blue-800">
-                        {cls.schedule}
-                      </p>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <div className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={(() => {
+                            const raw = cls.thumbnailUrl?.trim();
+                            if (!raw) return "/banner.jpg";
+                            if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
+                            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw)) return raw;
+                            try {
+                              const parsed = new URL(raw);
+                              return parsed.protocol === "https:" || parsed.protocol === "http:"
+                                ? raw
+                                : "/banner.jpg";
+                            } catch {
+                              return "/banner.jpg";
+                            }
+                          })()}
+                          alt={cls.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-900">
+                          {(() => {
+                            const c = COURSES.find((item) => item.id === cls.courseId);
+                            return c ? (lang === "bn" ? c.badgeBn : c.badge) : cls.batch;
+                          })()}{" "}
+                          • {cls.status}
+                        </span>
+                        <h3 className="mt-1.5 text-base font-extrabold text-slate-900">
+                          {cls.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-slate-600">{cls.topic}</p>
+                        <p className="mt-1 text-xs font-semibold text-blue-800">
+                          {cls.schedule}
+                        </p>
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <button

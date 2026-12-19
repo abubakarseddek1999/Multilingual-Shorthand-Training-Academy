@@ -7,6 +7,7 @@ export const DEFAULT_ADMIN_PASSWORD = "Admin@2027";
 
 const AUTH_KEY = "msta-admin-auth-v1";
 const AUTH_EVENT = "msta-admin-auth-change";
+let memoryAuth: string | null = null;
 
 function subscribeAuth(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -19,9 +20,9 @@ function subscribeAuth(callback: () => void) {
 
 function getAuthSnapshot(): string | null {
   try {
-    return window.localStorage.getItem(AUTH_KEY);
+    return window.localStorage.getItem(AUTH_KEY) ?? memoryAuth;
   } catch {
-    return null;
+    return memoryAuth;
   }
 }
 
@@ -53,8 +54,13 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       normalized === DEFAULT_ADMIN_EMAIL &&
       password === DEFAULT_ADMIN_PASSWORD
     ) {
+      memoryAuth = DEFAULT_ADMIN_EMAIL;
       if (typeof window !== "undefined") {
-        window.localStorage.setItem(AUTH_KEY, DEFAULT_ADMIN_EMAIL);
+        try {
+          window.localStorage.setItem(AUTH_KEY, DEFAULT_ADMIN_EMAIL);
+        } catch {
+          // Storage blocked (e.g., restricted iframe or private mode); in-memory session remains active.
+        }
         window.dispatchEvent(new Event(AUTH_EVENT));
       }
       return { ok: true };
@@ -66,8 +72,13 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    memoryAuth = null;
     if (typeof window === "undefined") return;
-    window.localStorage.removeItem(AUTH_KEY);
+    try {
+      window.localStorage.removeItem(AUTH_KEY);
+    } catch {
+      // Ignore restricted storage errors.
+    }
     window.dispatchEvent(new Event(AUTH_EVENT));
   };
 

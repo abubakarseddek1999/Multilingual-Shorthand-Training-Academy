@@ -15,7 +15,7 @@ import {
 
 const ENROLLMENTS_KEY = "msta-enrollments-v1";
 const ENROLLMENTS_EVENT = "msta-enrollments-change";
-const CLASSES_KEY = "msta-classes-v1";
+const CLASSES_KEY = "msta-classes-v9";
 const CLASSES_EVENT = "msta-classes-change";
 const SHEETS_KEY = "msta-sheets-v1";
 const SHEETS_EVENT = "msta-sheets-change";
@@ -30,6 +30,9 @@ export function normalizeMobile(raw: string): string {
   return raw.replace(/\D/g, "");
 }
 
+const memoryStore = new Map<string, string>();
+let memoryStudentSession: string | null = null;
+
 function makeStoreHooks(key: string, eventName: string, fallback: string) {
   const subscribe = (cb: () => void) => {
     window.addEventListener("storage", cb);
@@ -41,9 +44,9 @@ function makeStoreHooks(key: string, eventName: string, fallback: string) {
   };
   const getSnapshot = () => {
     try {
-      return window.localStorage.getItem(key) ?? fallback;
+      return window.localStorage.getItem(key) ?? memoryStore.get(key) ?? fallback;
     } catch {
-      return fallback;
+      return memoryStore.get(key) ?? fallback;
     }
   };
   const getServerSnapshot = () => fallback;
@@ -77,9 +80,9 @@ function subscribeStudentSession(cb: () => void) {
 
 function getStudentSessionSnapshot(): string | null {
   try {
-    return window.localStorage.getItem(STUDENT_SESSION_KEY);
+    return window.localStorage.getItem(STUDENT_SESSION_KEY) ?? memoryStudentSession;
   } catch {
-    return null;
+    return memoryStudentSession;
   }
 }
 
@@ -106,6 +109,7 @@ interface AcademyDataContextValue {
     password: string
   ) => { ok: boolean; error?: string };
   logoutStudent: () => void;
+  toggleClassCompletion: (mobile: string, classId: string) => void;
   findEnrollmentByMobile: (mobile: string) => StudentEnrollment | undefined;
   addClass: (item: Omit<CourseClassItem, "id" | "createdAt">) => void;
   updateClass: (
@@ -176,30 +180,40 @@ export function AcademyDataProvider({
     }
   }, [rawSheets]);
 
-  const persistEnrollments = (next: StudentEnrollment[]) => {
+  const safeSet = (key: string, value: string, eventName: string) => {
+    memoryStore.set(key, value);
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(ENROLLMENTS_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(ENROLLMENTS_EVENT));
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage quota / restriction errors.
+    }
+    window.dispatchEvent(new Event(eventName));
+  };
+
+  const persistEnrollments = (next: StudentEnrollment[]) => {
+    safeSet(ENROLLMENTS_KEY, JSON.stringify(next), ENROLLMENTS_EVENT);
   };
 
   const persistClasses = (next: CourseClassItem[]) => {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem(CLASSES_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(CLASSES_EVENT));
+    safeSet(CLASSES_KEY, JSON.stringify(next), CLASSES_EVENT);
   };
 
   const persistSheets = (next: CourseSheetItem[]) => {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem(SHEETS_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(SHEETS_EVENT));
+    safeSet(SHEETS_KEY, JSON.stringify(next), SHEETS_EVENT);
   };
 
   const setStudentSession = (mobile: string | null) => {
+    memoryStudentSession = mobile;
     if (typeof window === "undefined") return;
-    if (mobile) {
-      window.localStorage.setItem(STUDENT_SESSION_KEY, mobile);
-    } else {
-      window.localStorage.removeItem(STUDENT_SESSION_KEY);
+    try {
+      if (mobile) {
+        window.localStorage.setItem(STUDENT_SESSION_KEY, mobile);
+      } else {
+        window.localStorage.removeItem(STUDENT_SESSION_KEY);
+      }
+    } catch {
+      // Ignore storage restriction errors.
     }
     window.dispatchEvent(new Event(STUDENT_SESSION_EVENT));
   };
@@ -322,6 +336,24 @@ export function AcademyDataProvider({
 
   const logoutStudent = () => setStudentSession(null);
 
+  const toggleClassCompletion = (mobile: string, classId: string) => {
+    const clean = normalizeMobile(mobile);
+    if (!clean || !classId) return;
+    persistEnrollments(
+      enrollments.map((e) => {
+        if (normalizeMobile(e.mobile) !== clean) return e;
+        const current = Array.isArray(e.completedClassIds)
+          ? e.completedClassIds
+          : [];
+        const exists = current.includes(classId);
+        const nextIds = exists
+          ? current.filter((id) => id !== classId)
+          : Array.from(new Set([...current, classId]));
+        return { ...e, completedClassIds: nextIds };
+      })
+    );
+  };
+
   const addClass: AcademyDataContextValue["addClass"] = (item) => {
     const created: CourseClassItem = {
       ...item,
@@ -374,6 +406,7 @@ export function AcademyDataProvider({
         setFirstTimePassword,
         loginStudent,
         logoutStudent,
+        toggleClassCompletion,
         findEnrollmentByMobile,
         addClass,
         updateClass,

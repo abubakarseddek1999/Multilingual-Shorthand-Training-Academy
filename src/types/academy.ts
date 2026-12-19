@@ -96,16 +96,19 @@ export interface StudentEnrollment {
   password?: string; // set by student on first login after approval
   createdAt: string;
   approvedAt?: string;
+  completedClassIds?: string[];
 }
 
 export type ClassStatus = "Upcoming" | "Live" | "Recorded";
 
 export interface CourseClassItem {
   id: string;
+  courseId?: string;
   title: string;
   batch: string;
   topic: string;
   schedule: string;
+  thumbnailUrl?: string;
   zoomLink: string;
   recordedLink: string;
   status: ClassStatus;
